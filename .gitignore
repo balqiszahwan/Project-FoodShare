@@ -1,0 +1,17 @@
+# VS Code
+.vscode/
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.log
+
+# Environment files
+.env
+
+# Uploaded files
+assets/uploads/*
+!assets/uploads/.gitkeep
