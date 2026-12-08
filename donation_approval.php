@@ -1,6 +1,6 @@
 
 <?php
-$donations = [
+$donation = [
     [
         "id" => 1,
         "donor" => "Ali Ahmad",
@@ -150,7 +150,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     </table>
 
-    <a href="donations.php" class="back">Back to Donations</a>
+    <a href="donation.php" class="back">Back to Donations</a>
 
 </div>
 

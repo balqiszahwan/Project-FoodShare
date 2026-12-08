@@ -172,7 +172,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     </form>
 
-    <a href="donations.php">← Back to Donations</a>
+    <a href="donation.php">← Back to Donations</a>
 
 </div>
 

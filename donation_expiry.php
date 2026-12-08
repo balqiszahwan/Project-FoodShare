@@ -154,7 +154,7 @@ $today = new DateTime(date("Y-m-d"));
 
     </table>
 
-    <a href="donations.php" class="back">Back to Donations</a>
+    <a href="donation.php" class="back">Back to Donations</a>
 
 </div>
 

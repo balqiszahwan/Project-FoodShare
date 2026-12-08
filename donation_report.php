@@ -217,7 +217,7 @@ foreach ($donations as $donation) {
 
     </div>
 
-    <a href="donations.php" class="back">← Back to Donations</a>
+    <a href="donation.php" class="back">← Back to Donations</a>
 
 </div>
 

@@ -157,7 +157,7 @@ $donation = [
             Print Receipt
         </button>
 
-        <a href="donations.php">Back</a>
+        <a href="donation.php">Back</a>
 
     </div>
 
