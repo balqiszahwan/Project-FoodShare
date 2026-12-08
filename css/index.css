@@ -1,0 +1,27 @@
+:root {
+    --forest : #228B22;
+    --dark : #006400;
+    --cream : #fffdd0;
+    --off-white : #f8f8ff;
+    --gold : #ffd700;
+    --sage : #90EE90;
+    --light-green : #98fb98;
+    --text : #26352b;
+    --grey : #d3d3d3;
+    --line : #e0e0e0;
+    --white : #ffffff;
+    --shadow : rgba(30, 63, 45, 0.07);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+
+}
+
+html{
+    background : var(--cream);
+    scroll-behavior: smooth;
+}
