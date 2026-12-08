@@ -183,7 +183,7 @@ if (isset($_GET["search"])) {
 
     <?php endif; ?>
 
-    <a href="donations.php" class="back">← Back to Donations</a>
+    <a href="donation.php" class="back">← Back to Donations</a>
 
 </div>
 
