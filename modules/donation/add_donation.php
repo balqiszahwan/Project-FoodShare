@@ -1,22 +1,60 @@
 
 <?php
+session_start();
+require_once __DIR__ . '/../../config/database.php';
+
+if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'donor') {
+    header("Location: ../authentication/login.php");
+    exit();
+}
+
 $message = "";
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
-    $food_name = trim($_POST["food_name"]);
-    $category = $_POST["category"];
-    $quantity = trim($_POST["quantity"]);
-    $expiry_date = $_POST["expiry_date"];
-    $description = trim($_POST["description"]);
+    $food_name = trim($_POST["food_name"] ?? '');
+    $category = trim($_POST["category"] ?? '');
+    $quantity = trim($_POST["quantity"] ?? '');
+    $expiry_date = $_POST["expiry_date"] ?? '';
+    $description = trim($_POST["description"] ?? '');
 
-    if (
-        $food_name != "" &&
-        $category != "" &&
-        $quantity != "" &&
-        $expiry_date != ""
-    ) {
-        $message = "Donation submitted successfully!";
+    if ($food_name !== "" && $category !== "" &&
+        $quantity !== "" && $expiry_date !== "") {
+
+        try {
+            $stmt = $pdo->prepare(
+                "SELECT category_id FROM food_categories
+                 WHERE category_name = ?"
+            );
+            $stmt->execute([$category]);
+            $category_data = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            if (!$category_data) {
+                $message = "Invalid food category.";
+            } else {
+                $stmt = $pdo->prepare(
+                    "INSERT INTO food_donations
+                    (user_id, category_id, food_name, quantity,
+                     expiry_date, description, status)
+                    VALUES (?, ?, ?, ?, ?, ?, 'Pending')"
+                );
+
+                $stmt->execute([
+                    $_SESSION['user_id'],
+                    $category_data['category_id'],
+                    $food_name,
+                    $quantity,
+                    $expiry_date,
+                    $description
+                ]);
+
+                header("Location: dashboard.php?donation=success");
+                exit();
+            }
+        } catch (PDOException $e) {
+            $message = "Unable to submit donation. Please try again.";
+        }
+
     } else {
         $message = "Please complete all required fields.";
     }
@@ -133,9 +171,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         <button type="submit">Submit Donation</button>
 
-    </form>
+<a href="dashboard.php" class="back">← Back to Dashboard</a>    </form>
 
-    <a href="donations.php" class="back">← Back to Donations</a>
+    
 
 </div>
 
