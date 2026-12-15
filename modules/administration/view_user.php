@@ -1,0 +1,10 @@
+<?php
+require_once __DIR__ . '/../../includes/helpers.php';
+$id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+$user = null;
+foreach ($_SESSION['foodshare_users'] as $item) {
+    if ((int)$item['id'] === $id) { $user = $item; break; }
+}
+if (!$user) { http_response_code(404); }
+?>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>User Details | FoodShare</title><link rel="stylesheet" href="../../css/staff-dashboard.css"><style>.details-content{padding:30px}.details-card{max-width:720px;background:#fff;padding:28px;border-radius:12px}.detail-row{display:flex;gap:20px;padding:14px 0;border-bottom:1px solid #eee}.detail-row strong{width:150px;color:#526257}.back-button{display:inline-block;margin-top:22px;padding:11px 17px;background:#315c45;color:#fff;border-radius:7px}</style></head><body><div class="dashboard-container"><aside class="sidebar"><div class="logo"><h2>FoodShare</h2><p>Food Surplus Sharing System</p></div><nav class="navigation"><a class="nav-link" href="dashboard.php">Dashboard</a><a class="nav-link active" href="manage_users.php">Manage Users</a><a class="nav-link" href="../donation/donation.php">Manage Donations</a><a class="nav-link" href="../request/requests.php">Manage Requests</a><a class="nav-link" href="../reports/reports.php">Reports</a></nav><div class="sidebar-bottom"><a class="logout" href="../authentication/logout.php">↪ Log out</a></div></aside><main class="main-content"><div class="details-content"><h1>User Details</h1><?php if($user): ?><div class="details-card"><?php foreach(['id'=>'User ID','name'=>'Full Name','email'=>'Email','role'=>'Role','joined'=>'Date Joined','status'=>'Status'] as $key=>$label): ?><div class="detail-row"><strong><?=e($label)?></strong><span><?=e($user[$key] ?? '-')?></span></div><?php endforeach; ?></div><?php else: ?><p>User not found.</p><?php endif; ?><a class="back-button" href="manage_users.php">← Back to Manage Users</a></div></main></div><?php require __DIR__.'/../../includes/flash_message.php'; ?></body></html>
