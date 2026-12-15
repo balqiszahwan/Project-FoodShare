@@ -1,42 +1,5 @@
 <?php
-session_start();
-
-if (!isset($_SESSION['foodshare_users'])) {
-    $_SESSION['foodshare_users'] = [
-        [
-            'id' => 1,
-            'name' => 'Ali Ahmad',
-            'email' => 'ali@gmail.com',
-            'role' => 'Donor',
-            'joined' => '2026-01-10',
-            'status' => 'Active'
-        ],
-        [
-            'id' => 2,
-            'name' => 'Siti Aminah',
-            'email' => 'siti@gmail.com',
-            'role' => 'Recipient',
-            'joined' => '2026-01-15',
-            'status' => 'Active'
-        ],
-        [
-            'id' => 3,
-            'name' => 'John Tan',
-            'email' => 'john@gmail.com',
-            'role' => 'Donor',
-            'joined' => '2026-02-01',
-            'status' => 'Inactive'
-        ],
-        [
-            'id' => 4,
-            'name' => 'Nur Aisyah',
-            'email' => 'aisyah@gmail.com',
-            'role' => 'Recipient',
-            'joined' => '2026-02-05',
-            'status' => 'Active'
-        ]
-    ];
-}
+require_once __DIR__ . '/../../includes/helpers.php';
 
 $users = $_SESSION['foodshare_users'];
 $search = trim($_GET['search'] ?? '');
@@ -194,10 +157,10 @@ th { background: #f5f7f5; }
     <nav>
         <a href="dashboard.php">Dashboard</a>
         <a href="manage_users.php" class="active">Manage Users</a>
-        <a href="manage_donations.php">Manage Donations</a>
-        <a href="manage_requests.php">Manage Requests</a>
+        <a href="../donation/donation.php">Manage Donations</a>
+        <a href="../request/requests.php">Manage Requests</a>
         <a href="../reports/reports.php">Reports</a>
-        <a href="../../logout.php">Logout</a>
+        <a href="../authentication/logout.php">Logout</a>
     </nav>
 </aside>
 
