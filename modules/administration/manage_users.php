@@ -1,4 +1,5 @@
 <?php
+<<<<<<< HEAD
 session_start();
 
 require_once __DIR__ . '/../../config/database.php';
@@ -11,6 +12,9 @@ if (
     header("Location: ../authentication/login.php");
     exit;
 }
+=======
+require_once __DIR__ . '/../../includes/helpers.php';
+>>>>>>> cbcf2fbabee0f374b4fe37700a170ec03fecb922
 
 // Search users
 $search = trim($_GET['search'] ?? '');
@@ -198,8 +202,8 @@ th { background: #f5f7f5; }
     <nav>
         <a href="dashboard.php">Dashboard</a>
         <a href="manage_users.php" class="active">Manage Users</a>
-        <a href="manage_donations.php">Manage Donations</a>
-        <a href="manage_requests.php">Manage Requests</a>
+        <a href="../donation/donation.php">Manage Donations</a>
+        <a href="../request/requests.php">Manage Requests</a>
         <a href="../reports/reports.php">Reports</a>
         <a href="../authentication/logout.php">Logout</a>
     </nav>

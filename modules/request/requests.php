@@ -1,46 +1,8 @@
 <?php
-session_start();
+require_once __DIR__ . '/../../includes/helpers.php';
 
 // Temporary request data for demonstration.
 // Data is stored in the session until the database is connected.
-
-if (!isset($_SESSION['foodshare_requests'])) {
-    $_SESSION['foodshare_requests'] = [
-        [
-            'id' => 1,
-            'requester' => 'Siti Aminah',
-            'email' => 'siti@gmail.com',
-            'food' => 'Rice and canned food',
-            'quantity' => '10 packs',
-            'date' => '2026-02-10',
-            'address' => 'Ayer Keroh, Melaka',
-            'reason' => 'Food assistance for family',
-            'status' => 'Pending'
-        ],
-        [
-            'id' => 2,
-            'requester' => 'Ahmad Hakim',
-            'email' => 'ahmad@gmail.com',
-            'food' => 'Bread and milk',
-            'quantity' => '5 packs',
-            'date' => '2026-02-12',
-            'address' => 'Batu Berendam, Melaka',
-            'reason' => 'Need food assistance',
-            'status' => 'Approved'
-        ],
-        [
-            'id' => 3,
-            'requester' => 'Nur Farah',
-            'email' => 'farah@gmail.com',
-            'food' => 'Vegetables',
-            'quantity' => '3 bags',
-            'date' => '2026-02-15',
-            'address' => 'Bukit Beruang, Melaka',
-            'reason' => 'Support for household',
-            'status' => 'Rejected'
-        ]
-    ];
-}
 
 $requests = $_SESSION['foodshare_requests'];
 $search = trim($_GET['search'] ?? '');
@@ -251,7 +213,7 @@ th { background: #f5f7f5; }
     <nav>
         <a href="../administration/dashboard.php">Dashboard</a>
         <a href="../administration/manage_users.php">Manage Users</a>
-        <a href="../administration/manage_donations.php">Manage Donations</a>
+        <a href="../donation/donation.php">Manage Donations</a>
         <a href="requests.php" class="active">Manage Requests</a>
         <a href="../reports/reports.php">Reports</a>
         <a href="../authentication/logout.php">Logout</a>

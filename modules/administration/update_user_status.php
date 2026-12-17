@@ -1,4 +1,5 @@
 <?php
+<<<<<<< HEAD
 session_start();
 
 require_once __DIR__ . '/../../config/database.php';
@@ -13,18 +14,18 @@ if (
 }
 
 // Accept POST only
+=======
+require_once __DIR__ . '/../../includes/helpers.php';
+>>>>>>> cbcf2fbabee0f374b4fe37700a170ec03fecb922
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header("Location: manage_users.php");
-    exit;
+    header('Location: manage_users.php'); exit;
 }
-
 $id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
 $status = $_POST['status'] ?? '';
-
 if (!$id || !in_array($status, ['Active', 'Inactive'], true)) {
-    header("Location: manage_users.php?message=invalid");
-    exit;
+    header('Location: manage_users.php?message=invalid'); exit;
 }
+<<<<<<< HEAD
 
 // Prevent users from deactivating their own account
 if ($id === (int)$_SESSION['user_id'] && $status === 'Inactive') {
@@ -52,3 +53,12 @@ $stmt->execute([$status, $id]);
 header("Location: manage_users.php?message=updated");
 exit;
 ?>
+=======
+$found = false;
+foreach ($_SESSION['foodshare_users'] as &$user) {
+    if ((int)$user['id'] === $id) { $user['status'] = $status; $found = true; break; }
+}
+unset($user);
+header('Location: manage_users.php?message=' . ($found ? 'updated' : 'invalid'));
+exit;
+>>>>>>> cbcf2fbabee0f374b4fe37700a170ec03fecb922
