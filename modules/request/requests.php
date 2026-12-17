@@ -254,7 +254,7 @@ th { background: #f5f7f5; }
         <a href="../administration/manage_donations.php">Manage Donations</a>
         <a href="requests.php" class="active">Manage Requests</a>
         <a href="../reports/reports.php">Reports</a>
-        <a href="../../logout.php">Logout</a>
+        <a href="../authentication/logout.php">Logout</a>
     </nav>
 </aside>
 

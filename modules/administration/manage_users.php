@@ -1,60 +1,64 @@
 <?php
 session_start();
 
-if (!isset($_SESSION['foodshare_users'])) {
-    $_SESSION['foodshare_users'] = [
-        [
-            'id' => 1,
-            'name' => 'Ali Ahmad',
-            'email' => 'ali@gmail.com',
-            'role' => 'Donor',
-            'joined' => '2026-01-10',
-            'status' => 'Active'
-        ],
-        [
-            'id' => 2,
-            'name' => 'Siti Aminah',
-            'email' => 'siti@gmail.com',
-            'role' => 'Recipient',
-            'joined' => '2026-01-15',
-            'status' => 'Active'
-        ],
-        [
-            'id' => 3,
-            'name' => 'John Tan',
-            'email' => 'john@gmail.com',
-            'role' => 'Donor',
-            'joined' => '2026-02-01',
-            'status' => 'Inactive'
-        ],
-        [
-            'id' => 4,
-            'name' => 'Nur Aisyah',
-            'email' => 'aisyah@gmail.com',
-            'role' => 'Recipient',
-            'joined' => '2026-02-05',
-            'status' => 'Active'
-        ]
-    ];
+require_once __DIR__ . '/../../config/database.php';
+
+// Allow staff and admin only
+if (
+    !isset($_SESSION['user_id']) ||
+    !in_array($_SESSION['role_name'], ['staff', 'admin', 'administrator'], true)
+) {
+    header("Location: ../authentication/login.php");
+    exit;
 }
 
-$users = $_SESSION['foodshare_users'];
+// Search users
 $search = trim($_GET['search'] ?? '');
 
+$sql = "
+    SELECT
+        users.user_id,
+        users.full_name,
+        users.email,
+        roles.role_name,
+        users.created_at,
+        users.status
+    FROM users
+    INNER JOIN roles
+        ON users.role_id = roles.role_id
+";
+
+$params = [];
+
 if ($search !== '') {
-    $users = array_filter($users, function ($user) use ($search) {
-        return stripos($user['name'], $search) !== false
-            || stripos($user['email'], $search) !== false
-            || stripos($user['role'], $search) !== false;
-    });
+    $sql .= "
+        WHERE users.full_name LIKE ?
+        OR users.email LIKE ?
+        OR roles.role_name LIKE ?
+    ";
+
+    $keyword = "%$search%";
+    $params = [$keyword, $keyword, $keyword];
 }
 
-$totalUsers = count($_SESSION['foodshare_users']);
-$activeUsers = count(array_filter(
-    $_SESSION['foodshare_users'],
-    fn($u) => $u['status'] === 'Active'
-));
-$inactiveUsers = $totalUsers - $activeUsers;
+$sql .= " ORDER BY users.created_at DESC";
+
+$stmt = $pdo->prepare($sql);
+$stmt->execute($params);
+$users = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+// Summary statistics
+$totalUsers = (int)$pdo->query(
+    "SELECT COUNT(*) FROM users"
+)->fetchColumn();
+
+$activeUsers = (int)$pdo->query(
+    "SELECT COUNT(*) FROM users WHERE status = 'Active'"
+)->fetchColumn();
+
+$inactiveUsers = (int)$pdo->query(
+    "SELECT COUNT(*) FROM users WHERE status = 'Inactive'"
+)->fetchColumn();
 
 $message = $_GET['message'] ?? '';
 ?>
@@ -197,7 +201,7 @@ th { background: #f5f7f5; }
         <a href="manage_donations.php">Manage Donations</a>
         <a href="manage_requests.php">Manage Requests</a>
         <a href="../reports/reports.php">Reports</a>
-        <a href="../../logout.php">Logout</a>
+        <a href="../authentication/logout.php">Logout</a>
     </nav>
 </aside>
 
@@ -259,11 +263,11 @@ th { background: #f5f7f5; }
             <?php if ($users): ?>
                 <?php foreach ($users as $user): ?>
                 <tr>
-                    <td><?= (int)$user['id'] ?></td>
-                    <td><?= htmlspecialchars($user['name']) ?></td>
+                    <td><?= (int)$user['user_id'] ?></td>
+                    <td><?= htmlspecialchars($user['full_name']) ?></td>
                     <td><?= htmlspecialchars($user['email']) ?></td>
-                    <td><?= htmlspecialchars($user['role']) ?></td>
-                    <td><?= htmlspecialchars($user['joined']) ?></td>
+                    <td><?= htmlspecialchars($user['role_name']) ?></td>
+                    <td><?= htmlspecialchars($user['created_at']) ?></td>
                     <td>
                         <span class="status <?= strtolower($user['status']) ?>">
                             <?= htmlspecialchars($user['status']) ?>
@@ -273,7 +277,7 @@ th { background: #f5f7f5; }
                               action="update_user_status.php"
                               method="POST">
                             <input type="hidden" name="id"
-                                   value="<?= (int)$user['id'] ?>">
+                                   value="<?= (int)$user['user_id'] ?>">
                             <select name="status">
                                 <option value="Active"
                                     <?= $user['status'] === 'Active' ? 'selected' : '' ?>>
@@ -289,7 +293,7 @@ th { background: #f5f7f5; }
                     </td>
                     <td>
                         <a class="view-button"
-                           href="view_user.php?id=<?= (int)$user['id'] ?>">
+                           href="view_user.php?id=<?= (int)$user['user_id'] ?>">
                            View
                         </a>
                     </td>

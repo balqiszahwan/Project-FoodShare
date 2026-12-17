@@ -1,24 +1,31 @@
-
 <?php
-// Sample donation data
-$donations = [
-    [
-        "id" => 1,
-        "food_name" => "Rice",
-        "quantity" => "10 kg",
-        "category" => "Dry Food",
-        "date" => "2026-12-02",
-        "status" => "Pending"
-    ],
-    [
-        "id" => 2,
-        "food_name" => "Canned Sardines",
-        "quantity" => "20 cans",
-        "category" => "Canned Food",
-        "date" => "2026-12-02",
-        "status" => "Approved"
-    ]
-];
+session_start();
+
+require_once __DIR__ . '/../../config/database.php';
+
+if (!isset($_SESSION['user_id']) || ($_SESSION['role'] ?? '') !== 'donor') {
+    header("Location: ../authentication/login.php");
+    exit();
+}
+
+$stmt = $pdo->prepare(
+    "SELECT
+        d.donation_id AS id,
+        d.food_name,
+        d.quantity,
+        c.category_name AS category,
+        DATE(d.created_at) AS date,
+        d.status
+    FROM food_donations d
+    INNER JOIN food_categories c
+        ON d.category_id = c.category_id
+    WHERE d.user_id = ?
+    ORDER BY d.created_at DESC"
+);
+
+$stmt->execute([$_SESSION['user_id']]);
+
+$donations = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
 <!DOCTYPE html>
