@@ -1,144 +1,181 @@
 
 <?php
-$message = "";
+session_start();
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
+require_once __DIR__ . '/../../includes/helpers.php';
 
-    $food_name = trim($_POST["food_name"]);
-    $category = $_POST["category"];
-    $quantity = trim($_POST["quantity"]);
-    $expiry_date = $_POST["expiry_date"];
-    $description = trim($_POST["description"]);
+// Initialize donation session
+if (!isset($_SESSION['foodshare_donations'])) {
+    $_SESSION['foodshare_donations'] = [];
+}
 
-    if (
-        $food_name != "" &&
-        $category != "" &&
-        $quantity != "" &&
-        $expiry_date != ""
-    ) {
-        $message = "Donation submitted successfully!";
+// Process form submission
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    $name = trim($_POST['food_name'] ?? '');
+    $category = trim($_POST['category'] ?? '');
+    $quantity = (int)($_POST['quantity'] ?? 0);
+    $unit = trim($_POST['unit'] ?? 'items');
+    $expiry = trim($_POST['expiry_date'] ?? '');
+    $description = trim($_POST['description'] ?? '');
+
+    // Validate required fields
+    if ($name === '' || $category === '' || $quantity < 1 || $expiry === '') {
+
+        $_SESSION['flash'] = [
+            'type' => 'error',
+            'title' => 'Invalid donation',
+            'message' => 'Please complete all required fields.'
+        ];
+
     } else {
-        $message = "Please complete all required fields.";
+
+        // Generate donation ID
+        $ids = array_column($_SESSION['foodshare_donations'], 'id');
+
+        $newId = empty($ids) ? 1 : max($ids) + 1;
+
+        // Save donation
+        $_SESSION['foodshare_donations'][] = [
+            'id' => $newId,
+            'food_name' => $name,
+            'quantity' => $quantity,
+            'unit' => $unit,
+            'category' => $category,
+            'date' => date('Y-m-d'),
+            'expiry_date' => $expiry,
+            'description' => $description,
+            'status' => 'Pending'
+        ];
+
+        $_SESSION['flash'] = [
+            'type' => 'success',
+            'title' => 'Donation added',
+            'message' => 'Your donation has been added to the temporary donation list.'
+        ];
+
+        header('Location: donation.php');
+        exit;
     }
 }
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
-    <title>Add Donation - FoodShare</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Add Donation | FoodShare</title>
+
+    <link rel="stylesheet" href="../../css/staff-dashboard.css">
 
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f7f5;
+
+        .form-page {
+            max-width: 650px;
+            margin: 35px auto;
+            background: #fff;
             padding: 30px;
+            border-radius: 12px;
         }
 
-        .container {
-            background-color: white;
-            max-width: 600px;
-            margin: auto;
-            padding: 30px;
-            border-radius: 10px;
-        }
-
-        h1 {
-            color: #276749;
-            margin-bottom: 20px;
-        }
-
-        label {
+        .form-page label {
             display: block;
-            margin-top: 15px;
+            margin: 15px 0 6px;
             font-weight: bold;
         }
 
-        input, select, textarea {
+        .form-page input,
+        .form-page select,
+        .form-page textarea {
             width: 100%;
-            padding: 12px;
-            margin-top: 8px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
+            padding: 11px;
+            border: 1px solid #ccd5ce;
+            border-radius: 6px;
+            box-sizing: border-box;
         }
 
-        textarea {
-            height: 100px;
-        }
-
-        button {
-            background-color: #276749;
-            color: white;
-            padding: 12px;
-            border: none;
-            border-radius: 5px;
-            width: 100%;
+        .form-page button,
+        .form-page a {
+            display: inline-block;
             margin-top: 20px;
+            padding: 11px 17px;
+            border: 0;
+            border-radius: 6px;
+            background: #276749;
+            color: #fff;
+            text-decoration: none;
             cursor: pointer;
         }
 
-        .back {
-            display: inline-block;
-            margin-top: 15px;
-            color: #276749;
-            text-decoration: none;
-        }
-
-        .message {
-            margin-bottom: 15px;
-            color: #276749;
-        }
     </style>
+
 </head>
 
 <body>
 
-<div class="container">
+    <div class="form-page">
 
-    <h1>Add Food Donation</h1>
+        <h1>Add Food Donation</h1>
 
-    <?php if ($message != ""): ?>
-        <p class="message">
-            <?php echo htmlspecialchars($message); ?>
-        </p>
-    <?php endif; ?>
+        <form method="post">
 
-    <form method="POST" action="">
+            <label>Food Name</label>
+            <input type="text" name="food_name" required>
 
-        <label>Food Name</label>
-        <input type="text" name="food_name"
-               placeholder="Enter food name" required>
+            <label>Food Category</label>
 
-        <label>Food Category</label>
-        <select name="category" required>
-            <option value="">Select Category</option>
-            <option value="Dry Food">Dry Food</option>
-            <option value="Canned Food">Canned Food</option>
-            <option value="Fresh Food">Fresh Food</option>
-            <option value="Beverages">Beverages</option>
-            <option value="Others">Others</option>
-        </select>
+            <select name="category" required>
 
-        <label>Quantity</label>
-        <input type="number" name="quantity"
-               placeholder="Enter quantity" min="1" required>
+                <option value="">Select Category</option>
 
-        <label>Expiry Date</label>
-        <input type="date" name="expiry_date" required>
+                <?php
+                foreach (['Dry Food', 'Canned Food', 'Fresh Food', 'Beverages', 'Others'] as $c):
+                ?>
 
-        <label>Description</label>
-        <textarea name="description"
-                  placeholder="Enter additional information"></textarea>
+                    <option value="<?= htmlspecialchars($c, ENT_QUOTES, 'UTF-8') ?>">
+                        <?= htmlspecialchars($c, ENT_QUOTES, 'UTF-8') ?>
+                    </option>
 
-        <button type="submit">Submit Donation</button>
+                <?php endforeach; ?>
 
-    </form>
+            </select>
 
-    <a href="donation.php" class="back">← Back to Donations</a>
+            <label>Quantity</label>
+            <input type="number" name="quantity" min="1" required>
 
-</div>
+            <label>Unit</label>
+            <input type="text" name="unit" value="items" required>
+
+            <label>Expiry Date</label>
+            <input
+                type="date"
+                name="expiry_date"
+                min="<?= date('Y-m-d') ?>"
+                required
+            >
+
+            <label>Description</label>
+            <textarea name="description" rows="4"></textarea>
+
+            <button type="submit">
+                Submit Donation
+            </button>
+
+            <a href="donation.php">
+                Back to Donations
+            </a>
+
+        </form>
+
+    </div>
+
+    <?php
+    require __DIR__ . '/../../includes/flash_message.php';
+    ?>
 
 </body>
 </html>
-
