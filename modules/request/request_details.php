@@ -1,5 +1,5 @@
 <?php
-session_start();
+require_once __DIR__ . '/../../includes/helpers.php';
 
 $requests = $_SESSION['foodshare_requests'] ?? [];
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
