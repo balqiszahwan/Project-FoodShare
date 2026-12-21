@@ -1,107 +1,145 @@
 
 <?php
+session_start();
 
-$donations = [
-    1 => "Rice",
-    2 => "Canned Sardines"
-];
+require_once __DIR__ . '/../../includes/helpers.php';
 
-$id = $_GET["id"] ?? "";
+// Get donation ID from URL
+$id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 
-if (!isset($donations[$id])) {
-    die("Donation not found.");
+// Initialize donation session
+if (!isset($_SESSION['foodshare_donations'])) {
+    $_SESSION['foodshare_donations'] = [];
 }
 
-$food_name = $donations[$id];
+// Find donation
+$index = null;
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
+foreach ($_SESSION['foodshare_donations'] as $i => $d) {
 
-    if (isset($_POST["confirm"])) {
-
-        // Temporary deletion using sample data
-        unset($donations[$id]);
-
-        echo "<h2>Donation deleted successfully!</h2>";
-        echo '<a href="donations.php">Back to Donations</a>';
-        exit();
-
-    } else {
-        header("Location: donations.php");
-        exit();
+    if ((int)$d['id'] === $id) {
+        $index = $i;
+        break;
     }
 }
+
+// Check if donation exists
+if ($index === null) {
+    http_response_code(404);
+    die('Donation not found. <a href="donation.php">Back</a>');
+}
+
+// Process form
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    // Confirm deletion
+    if (isset($_POST['confirm'])) {
+
+        array_splice($_SESSION['foodshare_donations'], $index, 1);
+
+        $_SESSION['flash'] = [
+            'type' => 'success',
+            'title' => 'Donation deleted',
+            'message' => 'The donation was removed from the temporary list.'
+        ];
+
+    }
+
+    // Redirect to donation list
+    header('Location: donation.php');
+    exit;
+}
+
+// Get donation details
+$d = $_SESSION['foodshare_donations'][$index];
 
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
-    <title>Delete Donation - FoodShare</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Delete Donation | FoodShare</title>
+
+    <link rel="stylesheet" href="../../css/staff-dashboard.css">
 
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f7f5;
-            padding: 30px;
-        }
 
-        .container {
+        .box {
             max-width: 500px;
-            margin: auto;
-            background: white;
+            margin: 60px auto;
+            background: #fff;
             padding: 30px;
-            border-radius: 10px;
+            border-radius: 12px;
             text-align: center;
         }
 
-        h1 {
-            color: #c0392b;
-        }
-
-        button {
-            padding: 12px 20px;
-            border: none;
-            border-radius: 5px;
+        .box button,
+        .box a {
+            display: inline-block;
+            padding: 11px 17px;
+            border: 0;
+            border-radius: 6px;
+            margin: 12px 5px;
+            text-decoration: none;
             cursor: pointer;
-            margin: 10px 5px;
         }
 
         .delete {
-            background-color: #c0392b;
-            color: white;
+            background: #b83232;
+            color: #fff;
         }
 
         .cancel {
-            background-color: #ddd;
+            background: #e5e7eb;
+            color: #222;
         }
+
     </style>
+
 </head>
 
 <body>
 
-<div class="container">
+    <div class="box">
 
-    <h1>Delete Donation</h1>
+        <h1>Delete Donation</h1>
 
-    <p>Are you sure you want to delete this donation?</p>
+        <p>
+            Are you sure you want to delete this donation?
+        </p>
 
-    <h3><?php echo htmlspecialchars($food_name); ?></h3>
+        <h3>
+            <?= htmlspecialchars($d['food_name'] ?? '', ENT_QUOTES, 'UTF-8') ?>
+        </h3>
 
-    <form method="POST">
+        <form method="post">
 
-        <button type="submit" name="confirm" class="delete">
-            Yes, Delete
-        </button>
+            <button
+                class="delete"
+                type="submit"
+                name="confirm"
+                value="1"
+            >
+                Yes, Delete
+            </button>
 
-        <button type="submit" name="cancel" class="cancel">
-            Cancel
-        </button>
+            <button
+                class="cancel"
+                type="submit"
+                name="cancel"
+                value="1"
+            >
+                Cancel
+            </button>
 
-    </form>
+        </form>
 
-</div>
+    </div>
 
 </body>
 </html>
-
