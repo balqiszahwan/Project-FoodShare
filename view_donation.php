@@ -1,132 +1,125 @@
 
 <?php
+session_start();
 
-$donations = [
-    1 => [
-        "food_name" => "Rice",
-        "category" => "Dry Food",
-        "quantity" => "10 kg",
-        "expiry_date" => "2027-06-15",
-        "description" => "Good quality rice.",
-        "status" => "Pending"
-    ],
+require_once __DIR__ . '/../../includes/helpers.php';
 
-    2 => [
-        "food_name" => "Canned Sardines",
-        "category" => "Canned Food",
-        "quantity" => "20 cans",
-        "expiry_date" => "2027-08-20",
-        "description" => "Unopened canned food.",
-        "status" => "Approved"
-    ]
-];
+// Initialize donation session
+if (!isset($_SESSION['foodshare_donations'])) {
+    $_SESSION['foodshare_donations'] = [];
+}
 
-$id = $_GET["id"] ?? "";
+// Get donation ID
+$id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 
-$donation = $donations[$id] ?? null;
+$donation = null;
 
+// Find donation
+foreach ($_SESSION['foodshare_donations'] as $d) {
+
+    if ((int)$d['id'] === $id) {
+        $donation = $d;
+        break;
+    }
+}
+
+// Helper for displaying safe text
+function safeOutput($value) {
+    return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
+}
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
-    <title>View Donation - FoodShare</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Donation Details | FoodShare</title>
+
+    <link rel="stylesheet" href="../../css/staff-dashboard.css">
 
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f7f5;
-            padding: 30px;
-        }
 
-        .container {
-            max-width: 600px;
-            margin: auto;
+        .box {
+            max-width: 700px;
+            margin: 35px auto;
             background: white;
             padding: 30px;
-            border-radius: 10px;
+            border-radius: 12px;
         }
 
-        h1 {
-            color: #276749;
-            margin-bottom: 20px;
+        .row {
+            padding: 13px 0;
+            border-bottom: 1px solid #eee;
         }
 
-        .detail {
-            margin-bottom: 18px;
-            border-bottom: 1px solid #ddd;
-            padding-bottom: 10px;
-        }
-
-        .detail strong {
-            display: block;
-            color: #555;
-            margin-bottom: 5px;
-        }
-
-        .back {
+        .btn {
             display: inline-block;
-            margin-top: 20px;
-            color: #276749;
+            margin: 15px 8px 0 0;
+            padding: 10px 15px;
+            background: #315c45;
+            color: white;
             text-decoration: none;
+            border-radius: 6px;
         }
 
-        .error {
-            color: red;
-        }
     </style>
+
 </head>
 
 <body>
 
-<div class="container">
-
-    <?php if ($donation): ?>
+    <div class="box">
 
         <h1>Donation Details</h1>
 
-        <div class="detail">
-            <strong>Food Name</strong>
-            <?php echo htmlspecialchars($donation["food_name"]); ?>
-        </div>
+        <?php if ($donation): ?>
 
-        <div class="detail">
-            <strong>Category</strong>
-            <?php echo htmlspecialchars($donation["category"]); ?>
-        </div>
+            <?php
+            $fields = [
+                'food_name' => 'Food Name',
+                'category' => 'Category',
+                'quantity' => 'Quantity',
+                'unit' => 'Unit',
+                'date' => 'Date Added',
+                'expiry_date' => 'Expiry Date',
+                'description' => 'Description',
+                'status' => 'Status'
+            ];
+            ?>
 
-        <div class="detail">
-            <strong>Quantity</strong>
-            <?php echo htmlspecialchars($donation["quantity"]); ?>
-        </div>
+            <?php foreach ($fields as $k => $label): ?>
 
-        <div class="detail">
-            <strong>Expiry Date</strong>
-            <?php echo htmlspecialchars($donation["expiry_date"]); ?>
-        </div>
+                <div class="row">
 
-        <div class="detail">
-            <strong>Description</strong>
-            <?php echo htmlspecialchars($donation["description"]); ?>
-        </div>
+                    <strong>
+                        <?= safeOutput($label) ?>:
+                    </strong>
 
-        <div class="detail">
-            <strong>Status</strong>
-            <?php echo htmlspecialchars($donation["status"]); ?>
-        </div>
+                    <?= safeOutput($donation[$k] ?? '-') ?>
 
-    <?php else: ?>
+                </div>
 
-        <h1>Donation Not Found</h1>
-        <p class="error">The donation record does not exist.</p>
+            <?php endforeach; ?>
 
-    <?php endif; ?>
+            <a class="btn" href="edit_donation.php?id=<?= (int)$id ?>">
+                Edit
+            </a>
 
-    <a href="donation.php" class="back">← Back to Donations</a>
+        <?php else: ?>
 
-</div>
+            <p>Donation not found.</p>
+
+        <?php endif; ?>
+
+        <a class="btn" href="donation.php">
+            Back to Donations
+        </a>
+
+    </div>
 
 </body>
 </html>
-
