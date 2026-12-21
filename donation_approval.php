@@ -1,6 +1,6 @@
 
 <?php
-$donation = [
+$donations = [
     [
         "id" => 1,
         "donor" => "Ali Ahmad",
