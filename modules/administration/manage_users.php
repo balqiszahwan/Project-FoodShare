@@ -1,5 +1,4 @@
 <?php
-<<<<<<< HEAD
 session_start();
 
 require_once __DIR__ . '/../../config/database.php';
@@ -7,14 +6,11 @@ require_once __DIR__ . '/../../config/database.php';
 // Allow staff and admin only
 if (
     !isset($_SESSION['user_id']) ||
-    !in_array($_SESSION['role_name'], ['staff', 'admin', 'administrator'], true)
+    !in_array($_SESSION['role'] ?? '', ['staff', 'admin', 'administrator'], true)
 ) {
     header("Location: ../authentication/login.php");
-    exit;
+    exit();
 }
-=======
-require_once __DIR__ . '/../../includes/helpers.php';
->>>>>>> cbcf2fbabee0f374b4fe37700a170ec03fecb922
 
 // Search users
 $search = trim($_GET['search'] ?? '');
