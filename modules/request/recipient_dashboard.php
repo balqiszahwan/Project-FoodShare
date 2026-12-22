@@ -34,52 +34,140 @@ $approved = $stats["approved"] ?? 0;
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Recipient Dashboard | FoodShare</title>
-    <link rel="stylesheet" href="../../css/auth.css">
     <style>
-        body { background:#fffdd0; color:#26352b; font-family:Arial,sans-serif; }
-        .dashboard { max-width:1100px; margin:40px auto; padding:25px; }
-        .topbar { display:flex; justify-content:space-between; align-items:center; gap:15px; }
-        .topbar a, .action { background:#228B22; color:white; padding:12px 18px; border-radius:8px; text-decoration:none; }
-        .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:18px; margin:30px 0; }
-        .card { background:white; padding:25px; border-radius:14px; box-shadow:0 4px 15px #0001; }
-        .card h2 { color:#228B22; font-size:32px; margin-top:10px; }
-        .actions { display:flex; flex-wrap:wrap; gap:15px; margin-top:25px; }
+        * {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f4f7f2;
+    color: #26352b;
+    font-family: Arial, sans-serif;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 35px;
+}
+
+.topbar {
+    background: white;
+    padding: 25px 30px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px #0001;
+    margin-bottom: 30px;
+}
+
+.topbar h1 {
+    margin: 0 0 10px;
+    color: #174d35;
+    font-size: 28px;
+}
+
+.topbar p {
+    margin: 0;
+    color: #718078;
+}
+
+.section-title {
+    color: #174d35;
+    margin-bottom: 8px;
+}
+
+.description {
+    color: #718078;
+    margin-top: 0;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px #0001;
+    border-left: 5px solid #228B22;
+}
+
+.card p {
+    color: #718078;
+    margin: 0;
+}
+
+.card h2 {
+    color: #174d35;
+    font-size: 34px;
+    margin: 15px 0 0;
+}
+
+@media (max-width: 700px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+}
     </style>
 </head>
 <body>
-<div class="dashboard">
-    <header class="topbar">
-        <div>
-            <h1>FoodShare Recipient</h1>
-            <p>Welcome, <?= htmlspecialchars($name) ?>!</p>
-        </div>
-        <a href="../authentication/logout.php">Logout</a>
-    </header>
+<body>
 
-    <h2>Dashboard Overview</h2>
-    <p>View and manage your food requests.</p>
+<div class="layout">
 
-    <section class="cards">
-        <div class="card">
-            <p>Total Requests</p>
-            <h2><?= (int)$total ?></h2>
-        </div>
-        <div class="card">
-            <p>Pending Requests</p>
-            <h2><?= (int)$pending ?></h2>
-        </div>
-        <div class="card">
-            <p>Approved Requests</p>
-            <h2><?= (int)$approved ?></h2>
-        </div>
-    </section>
+    <?php include 'sidebar.php'; ?>
 
-    <h2>Quick Actions</h2>
-    <div class="actions">
-        <a class="action" href="browse_food.php">Browse Available Food</a>
-        <a class="action" href="submit_request.php">Submit Food Request</a>
-        <a class="action" href="my_requests.php">My Requests</a>
-    </div>
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>FoodShare Recipient</h1>
+                <p>Welcome, <?= htmlspecialchars($name) ?>!</p>
+            </div>
+        </header>
+
+        <h2 class="section-title">Dashboard Overview</h2>
+
+        <p class="description">
+            Here is a summary of your food request activities.
+        </p>
+
+        <section class="cards">
+
+            <div class="card">
+                <p>Total Requests</p>
+                <h2><?= (int)$total ?></h2>
+            </div>
+
+            <div class="card">
+                <p>Pending Requests</p>
+                <h2><?= (int)$pending ?></h2>
+            </div>
+
+            <div class="card">
+                <p>Approved Requests</p>
+                <h2><?= (int)$approved ?></h2>
+            </div>
+
+        </section>
+
+    </main>
+
 </div>
+
+</body>
 </body>
 </html>

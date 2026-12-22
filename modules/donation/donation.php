@@ -45,13 +45,38 @@ $donations = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
         body {
             background-color: #f4f7f5;
-            padding: 30px;
+        }
+        .layout {
+            display: flex;
+            min-height: 100vh;
         }
 
-        .container {
-            max-width: 1100px;
-            margin: auto;
+        .main-content {
+            flex: 1;
+            min-width: 0;
+            padding: 35px;
+            overflow-x: auto;
         }
+
+
+    @media (max-width: 700px) {
+        .layout {
+            flex-direction: column;
+        }
+        
+        .main-content {
+            padding: 20px;
+        }
+    }
+
+        .container {
+    max-width: 1100px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px #0001;
+}
 
         h1 {
             color: #276749;
@@ -122,7 +147,12 @@ $donations = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 <body>
 
-<div class="container">
+<div class="layout">
+
+    <?php include 'sidebar.php'; ?>
+
+    <main class="main-content">    
+    <div class="container">
 
     <h1>Food Donations</h1>
     <p class="description">
@@ -132,9 +162,6 @@ $donations = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <div class="top-section">
         <h2>Donation List</h2>
 
-        <a href="add_donation.php" class="add-button">
-            + Add Donation
-        </a>
     </div>
 
     <table>
@@ -172,6 +199,8 @@ $donations = $stmt->fetchAll(PDO::FETCH_ASSOC);
         <?php endforeach; ?>
 
     </table>
+</div>
+</main>
 
 </div>
 

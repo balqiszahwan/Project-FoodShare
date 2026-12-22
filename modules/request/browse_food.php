@@ -35,66 +35,103 @@ $foods = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <title>Browse Available Food | FoodShare</title>
 
     <style>
-        body {
-            background: #fffdd0;
-            color: #26352b;
-            font-family: Arial, sans-serif;
-            padding: 30px;
-        }
+* {
+    box-sizing: border-box;
+}
 
-        .container {
-            max-width: 1100px;
-            margin: 30px auto;
-            background: white;
-            padding: 25px;
-            border-radius: 14px;
-        }
+body {
+    margin: 0;
+    background: #f4f7f2;
+    color: #26352b;
+    font-family: Arial, sans-serif;
+}
 
-        h1 {
-            color: #228B22;
-        }
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
 
-        .back {
-            display: inline-block;
-            background: #228B22;
-            color: white;
-            padding: 10px 16px;
-            border-radius: 8px;
-            text-decoration: none;
-        }
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 35px;
+    overflow-x: auto;
+}
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 25px;
-        }
+.container {
+    max-width: 1100px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px #0001;
+}
 
-        th, td {
-            padding: 13px;
-            border-bottom: 1px solid #ddd;
-            text-align: left;
-        }
+h1 {
+    color: #174d35;
+    margin-top: 0;
+}
 
-        th {
-            background: #228B22;
-            color: white;
-        }
+p {
+    color: #718078;
+}
 
-        .empty {
-            padding: 20px;
-            background: #f5f5f5;
-            border-radius: 8px;
-        }
+.back {
+    display: inline-block;
+    background: #228B22;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 25px;
+}
+
+th, td {
+    padding: 13px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+th {
+    background: #174d35;
+    color: white;
+}
+
+.empty {
+    padding: 20px;
+    background: #f4f7f2;
+    border-radius: 8px;
+}
+
+@media (max-width: 700px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+}
     </style>
 </head>
 
 <body>
-<div class="container">
+
+<div class="layout">
+
+    <?php include 'sidebar.php'; ?>
+
+    <main class="main-content">
+
+        <div class="container">
 
     <h1>Browse Available Food</h1>
     <p>View food donations available for request.</p>
-
-    <a class="back" href="recipient_dashboard.php">Back to Dashboard</a>
 
     <?php if (count($foods) > 0): ?>
 
@@ -128,6 +165,11 @@ $foods = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     <?php endif; ?>
 
+        </div>
+
+    </main>
+
 </div>
+
 </body>
 </html>

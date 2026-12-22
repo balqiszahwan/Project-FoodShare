@@ -17,56 +17,88 @@ $name = $_SESSION['full_name'];
     <title>Submit Food Request | FoodShare</title>
 
     <style>
-        body {
-            background: #fffdd0;
-            color: #26352b;
-            font-family: Arial, sans-serif;
-            padding: 30px;
-        }
+* {
+    box-sizing: border-box;
+}
 
-        .container {
-            max-width: 650px;
-            margin: 30px auto;
-            background: white;
-            padding: 30px;
-            border-radius: 14px;
-        }
+body {
+    margin: 0;
+    background: #f4f7f2;
+    color: #26352b;
+    font-family: Arial, sans-serif;
+}
 
-        h1 {
-            color: #228B22;
-        }
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
 
-        label {
-            display: block;
-            margin-top: 18px;
-            font-weight: bold;
-        }
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 35px;
+}
 
-        input, textarea {
-            width: 100%;
-            padding: 12px;
-            margin-top: 8px;
-            box-sizing: border-box;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-        }
+.container {
+    max-width: 650px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px #0001;
+}
 
-        button, .back {
-            display: inline-block;
-            margin-top: 20px;
-            padding: 12px 18px;
-            background: #228B22;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            text-decoration: none;
-            cursor: pointer;
-        }
-    </style>
+h1 {
+    color: #174d35;
+}
+
+p {
+    color: #718078;
+}
+
+label {
+    display: block;
+    margin-top: 18px;
+    font-weight: bold;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+button, .back {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 18px;
+    background: #228B22;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+@media (max-width: 700px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+}
+</style>
 </head>
 
 <body>
-<div class="container">
+<div class="layout">
+    <?php include 'sidebar.php'; ?>
+    <main class="main-content">
+        <div class="container">
 
     <h1>Submit Food Request</h1>
     <p>Welcome, <?= htmlspecialchars($name) ?>!</p>
@@ -92,6 +124,8 @@ $name = $_SESSION['full_name'];
 
     <a class="back" href="recipient_dashboard.php">Back to Dashboard</a>
 
+        </div>
+    </main>
 </div>
 </body>
 </html>

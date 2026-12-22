@@ -39,18 +39,39 @@ $donation_history = [
 
     <style>
         body {
-            font-family: Arial, sans-serif;
-            background: #f4f7f5;
-            padding: 30px;
-        }
+    font-family: Arial, sans-serif;
+    background: #f4f7f5;
+    margin: 0;
+}
 
-        .container {
-            max-width: 1000px;
-            margin: auto;
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-        }
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 35px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+}
+
+@media (max-width: 700px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+}
 
         h1 {
             color: #276749;
@@ -111,7 +132,12 @@ $donation_history = [
 
 <body>
 
-<div class="container">
+<div class="layout">
+
+    <?php include 'sidebar.php'; ?>
+
+    <main class="main-content">
+        <div class="container">
 
     <h1>Donation History</h1>
 
@@ -154,7 +180,8 @@ $donation_history = [
 
     </table>
 
-    <a href="dashboard.php" class="back">← Back to Donations</a>
+        </div>
+    </main>
 
 </div>
 

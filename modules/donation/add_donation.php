@@ -69,10 +69,39 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     <style>
         body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f7f5;
-            padding: 30px;
-        }
+    font-family: Arial, sans-serif;
+    background-color: #f4f7f5;
+    margin: 0;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.main-content {
+    flex: 1;
+    padding: 35px;
+    min-width: 0;
+}
+
+.container {
+    background-color: white;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 30px;
+    border-radius: 10px;
+}
+
+@media (max-width: 700px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+}
 
         .container {
             background-color: white;
@@ -132,7 +161,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 <body>
 
-<div class="container">
+<div class="layout">
+
+    <?php include 'sidebar.php'; ?>
+
+    <main class="main-content">
+        <div class="container">
 
     <h1>Add Food Donation</h1>
 
@@ -171,12 +205,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         <button type="submit">Submit Donation</button>
 
-<a href="dashboard.php" class="back">← Back to Dashboard</a>    </form>
 
     
+
+        </div>
+    </main>
 
 </div>
 
 </body>
 </html>
-
