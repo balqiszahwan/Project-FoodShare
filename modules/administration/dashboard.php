@@ -99,14 +99,6 @@ $activities = [];
 
         <div class="sidebar-bottom">
 
-            <div class="sdg">
-                <strong>1</strong>
-                <div>
-                    <b>NO POVERTY</b>
-                    <small>Supporting SDG Target 1.2</small>
-                </div>
-            </div>
-
             <a href="../authentication/logout.php" class="logout">
                 ↪ Log out
             </a>

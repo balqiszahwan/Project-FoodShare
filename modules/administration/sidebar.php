@@ -1,7 +1,7 @@
-
 <?php
 $currentPage = basename($_SERVER['PHP_SELF']);
 $staffName = $_SESSION['full_name'] ?? 'Staff';
+$baseUrl = '/Project-FoodShare/modules';
 ?>
 
 <aside class="sidebar" id="sidebar">
@@ -15,27 +15,27 @@ $staffName = $_SESSION['full_name'] ?? 'Staff';
 
     <nav class="navigation">
 
-        <a href="dashboard.php"
+        <a href="<?= $baseUrl ?>/administration/dashboard.php"
            class="nav-link <?= $currentPage === 'dashboard.php' ? 'active' : '' ?>">
             <span>▦</span> Dashboard
         </a>
 
-        <a href="manage_donations.php"
+        <a href="<?= $baseUrl ?>/administration/manage_donations.php"
            class="nav-link <?= $currentPage === 'manage_donations.php' ? 'active' : '' ?>">
             <span>🎁</span> Manage Donations
         </a>
 
-        <a href="manage_requests.php"
+        <a href="<?= $baseUrl ?>/administration/manage_requests.php"
            class="nav-link <?= $currentPage === 'manage_requests.php' ? 'active' : '' ?>">
             <span>▤</span> Manage Requests
         </a>
 
-        <a href="../reports/reports.php"
+        <a href="<?= $baseUrl ?>/reports/reports.php"
            class="nav-link <?= $currentPage === 'reports.php' ? 'active' : '' ?>">
             <span>▥</span> Reports
         </a>
 
-        <a href="../profile/profile.php"
+        <a href="<?= $baseUrl ?>/profile/profile.php"
            class="nav-link <?= $currentPage === 'profile.php' ? 'active' : '' ?>">
             <span>♙</span> Profile
         </a>
@@ -43,13 +43,9 @@ $staffName = $_SESSION['full_name'] ?? 'Staff';
     </nav>
 
     <div class="sidebar-bottom">
-
-        
-
-        <a href="../authentication/logout.php" class="logout">
+        <a href="<?= $baseUrl ?>/authentication/logout.php" class="logout">
             ↪ Log out
         </a>
-
     </div>
 
 </aside>

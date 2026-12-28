@@ -127,8 +127,11 @@ button {
 .logout {
     display: block;
     padding: 12px;
-    color: #e3e9e4;
+    color: #ff6b6b;
     font-size: 14px;
+}
+.logout:hover {
+    color: #ff3333;
 }
 
 
