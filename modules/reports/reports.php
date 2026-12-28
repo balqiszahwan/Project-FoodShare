@@ -17,25 +17,16 @@ if (!isset($_SESSION['user_id']) || !in_array($role, $allowedRoles, true)) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Reports | FoodShare</title>
-<link rel="stylesheet" href="../../css/report.css">
+<link rel="stylesheet" href="../../css/reports.css">
+<link rel="stylesheet" href="../../css/staff-dashboard.css">
 </head>
 <body>
 
-<!-- HEADER -->
-<header class="header">
-    <h1>FoodShare</h1>
-    <p>Food Surplus Sharing System · Staff Portal</p>
-</header>
+<div class="dashboard-container">
 
-<!-- NAVIGATION -->
-<nav class="navbar">
-    <a href="../administration/dashboard.php">Dashboard</a>
-    <a href="../administration/manage_users.php">Manage Users</a>
-    <a href="../administration/manage_donations.php">Manage Donations</a>
-    <a href="../administration/manage_requests.php">Manage Requests</a>
-    <a href="reports.php" class="active">Reports</a>
-    <a href="../authentication/logout.php">Log out</a>
-</nav>
+    <?php include __DIR__ . '/../administration/sidebar.php'; ?>
+
+    <main class="main-content">
 
 <main class="container">
 
@@ -95,7 +86,9 @@ if (!isset($_SESSION['user_id']) || !in_array($role, $allowedRoles, true)) {
         </div>
     </section>
 
-</main>
+    </main>
+
+</div>
 
 <script src="../../js/reports.js"></script>
 </body>

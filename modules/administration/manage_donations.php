@@ -82,6 +82,7 @@ function e($value) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manage Donations | FoodShare</title>
+<link rel="stylesheet" href="../../css/staff-dashboard.css">
 
     <style>
         * {
@@ -89,12 +90,12 @@ function e($value) {
         }
 
         body {
-            margin: 0;
-            padding: 30px;
-            font-family: Arial, sans-serif;
-            background: #f4f7f5;
-            color: #26352c;
-        }
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f7f5;
+    color: #26352c;
+}
 
         .container {
             max-width: 1200px;
@@ -199,7 +200,13 @@ function e($value) {
 
 <body>
 
-<div class="container">
+<div class="dashboard-container">
+
+    <?php include __DIR__ . '/sidebar.php'; ?>
+
+    <main class="main-content">
+
+        <div class="container">
 
     <div class="header">
         <div>
@@ -301,6 +308,10 @@ function e($value) {
         </table>
 
     </div>
+
+        </div>
+
+    </main>
 
 </div>
 

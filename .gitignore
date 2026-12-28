@@ -15,3 +15,7 @@ desktop.ini
 # Uploaded files
 assets/uploads/*
 !assets/uploads/.gitkeep
+
+# Profile uploads
+uploads/profile/*
+!uploads/profile/.gitkeep
